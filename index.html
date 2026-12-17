@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>ستيكرز | stikers — Sticker Sheet Studio</title>
+    <meta
+      name="description"
+      content="Zero-backend workspace to remove image backgrounds, pack A4 sticker sheets tightly, and export print-ready PDF and PNG files."
+    />
+    <meta property="og:title" content="ستيكرز | stikers — Sticker Sheet Studio" />
+    <meta
+      property="og:description"
+      content="Zero-backend workspace to remove image backgrounds, pack A4 sticker sheets tightly, and export print-ready PDF and PNG files."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.setAttribute('data-theme-booting', 'true');
+        var mode = 'auto';
+        try {
+          var saved = localStorage.getItem('stikers_theme');
+          if (saved === 'light' || saved === 'dark' || saved === 'auto') {
+            mode = saved;
+          }
+        } catch (e) {}
+        var prefersDark = false;
+        try {
+          prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        } catch (e) {}
+        var resolved = mode === 'dark' || (mode === 'auto' && prefersDark) ? 'dark' : 'light';
+        root.setAttribute('data-theme', resolved);
+        root.setAttribute('data-theme-mode', mode);
+        root.style.colorScheme = resolved;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute('content', resolved === 'dark' ? '#161B1E' : '#FFFFFF');
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

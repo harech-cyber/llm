@@ -1,0 +1,384 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  --color-bg: #F9FAFB;
+  --color-workspace: #EEF0F3;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F3F4F6;
+  --color-border: #E5E7EB;
+  --color-text: #111827;
+  --color-text-muted: #6B7280;
+  --color-primary: #0F766E;
+  --color-primary-hover: #115E59;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #0D9488;
+  --color-accent-soft: #E6F7F4;
+  --color-slate: #1E293B;
+  --color-slate-hover: #0F172A;
+  --color-on-slate: #FFFFFF;
+  --color-danger: #DC2626;
+  --color-danger-soft: rgba(220, 38, 38, 0.08);
+  --color-danger-border: rgba(220, 38, 38, 0.28);
+  --color-warn: #D97706;
+  --color-warn-soft: rgba(217, 119, 6, 0.10);
+  --color-warn-border: rgba(217, 119, 6, 0.30);
+  --color-success: #059669;
+  --color-success-soft: rgba(5, 150, 105, 0.10);
+  --color-success-border: rgba(5, 150, 105, 0.28);
+  --color-frosted: rgba(255, 255, 255, 0.85);
+  --backdrop-frosted: blur(20px) saturate(160%);
+  --color-scrim: rgba(17, 24, 39, 0.36);
+  --color-hover-bg: rgba(17, 24, 39, 0.05);
+  --color-switch-track: #D1D5DB;
+  --color-switch-thumb: #FFFFFF;
+
+  --color-on-warn: #111827;
+  --color-on-danger: #FFFFFF;
+  --color-free-space-fill: rgba(15, 118, 110, 0.12);
+  --color-used-fill: rgba(100, 116, 139, 0.08);
+  --color-used-hatch: rgba(100, 116, 139, 0.28);
+  --color-used-stroke: #64748B;
+  --color-used-draft-stroke: #475569;
+  --color-cut-guide-muted: rgba(148, 163, 184, 0.5);
+  --color-lock-badge-bg: rgba(30, 41, 59, 0.88);
+  --color-lab-grid: rgba(15, 23, 42, 0.16);
+  --color-lab-frame: rgba(15, 23, 42, 0.20);
+  --color-lab-lasso-fill: rgba(15, 118, 110, 0.12);
+  --color-lab-touch-guide: rgba(15, 118, 110, 0.55);
+
+  /* Print Preview & Transparency Checkerboard (Invariant paper, theme-matched checkerboard) */
+  --color-paper: #FFFFFF;
+  --color-paper-border: #CBD5E1;
+  --color-paper-grid: rgba(15, 23, 42, 0.045);
+  --color-paper-shadow: rgba(15, 23, 42, 0.11);
+  --color-cut-guide: #94A3B8;
+  --color-overlap: #EF4444;
+  --color-checker-a: #FFFFFF;
+  --color-checker-b: #E5E7EB;
+
+  /* Semantic Aliases */
+  --color-canvas: var(--color-bg);
+  --color-canvas-muted: var(--color-surface-2);
+  --color-accent-teal: var(--color-primary);
+  --color-accent-teal-hover: var(--color-primary-hover);
+  --color-accent-teal-soft: var(--color-accent-soft);
+  --color-accent-slate: var(--color-slate);
+  --color-accent-slate-hover: var(--color-slate-hover);
+
+  /* Typography */
+  --font-arabic-heading: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-arabic-body: "Tajawal", system-ui, -apple-system, sans-serif;
+  --font-latin-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-latin-body: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Radii & Spacing */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-card: var(--radius-lg);
+  --radius-control: var(--radius-md);
+  --touch-min: 44px;
+
+  /* Shadows */
+  --shadow-subtle: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.05);
+  --shadow-elevated: 0 4px 12px rgba(17, 24, 39, 0.06), 0 18px 40px rgba(17, 24, 39, 0.09);
+  --shadow-dock: 0 -8px 28px rgba(17, 24, 39, 0.08);
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --color-bg: #0E1214;
+  --color-workspace: #0A0D0F;
+  --color-surface: #161B1E;
+  --color-surface-2: #1D2327;
+  --color-border: #2A3238;
+  --color-text: #E8ECEE;
+  --color-text-muted: #9AA5AD;
+  --color-primary: #2DD4BF;
+  --color-primary-hover: #5EEAD4;
+  --color-on-primary: #042F2E;
+  --color-accent: #2DD4BF;
+  --color-accent-soft: rgba(45, 212, 191, 0.14);
+  --color-slate: #243037;
+  --color-slate-hover: #2E3C45;
+  --color-on-slate: #E8ECEE;
+  --color-danger: #F87171;
+  --color-danger-soft: rgba(248, 113, 113, 0.14);
+  --color-danger-border: rgba(248, 113, 113, 0.34);
+  --color-warn: #FBBF24;
+  --color-warn-soft: rgba(251, 191, 36, 0.14);
+  --color-warn-border: rgba(251, 191, 36, 0.34);
+  --color-success: #34D399;
+  --color-success-soft: rgba(52, 211, 153, 0.14);
+  --color-success-border: rgba(52, 211, 153, 0.34);
+  --color-frosted: rgba(22, 27, 30, 0.82);
+  --backdrop-frosted: blur(20px) saturate(140%);
+  --color-scrim: rgba(0, 0, 0, 0.56);
+  --color-hover-bg: rgba(232, 236, 238, 0.07);
+  --color-switch-track: #37434B;
+  --color-switch-thumb: #E8ECEE;
+
+  --color-on-warn: #111827;
+  --color-on-danger: #111827;
+  --color-free-space-fill: rgba(45, 212, 191, 0.12);
+  --color-used-fill: rgba(100, 116, 139, 0.10);
+  --color-used-hatch: rgba(100, 116, 139, 0.30);
+  --color-used-stroke: #64748B;
+  --color-used-draft-stroke: #475569;
+  --color-cut-guide-muted: rgba(148, 163, 184, 0.5);
+  --color-lock-badge-bg: rgba(30, 41, 59, 0.88);
+  --color-lab-grid: rgba(232, 236, 238, 0.14);
+  --color-lab-frame: rgba(232, 236, 238, 0.24);
+  --color-lab-lasso-fill: rgba(45, 212, 191, 0.14);
+  --color-lab-touch-guide: rgba(45, 212, 191, 0.60);
+
+  /* Print Preview stays crisp white; checkerboard adapts cleanly */
+  --color-paper: #FFFFFF;
+  --color-paper-border: #CBD5E1;
+  --color-paper-grid: rgba(15, 23, 42, 0.045);
+  --color-paper-shadow: rgba(0, 0, 0, 0.42);
+  --color-cut-guide: #94A3B8;
+  --color-overlap: #EF4444;
+  --color-checker-a: #2A3238;
+  --color-checker-b: #222A2F;
+
+  /* Shadows: 1px inner highlight border + deeper shadow (no neon glow) */
+  --shadow-subtle: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 20px rgba(0, 0, 0, 0.32);
+  --shadow-elevated: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 44px rgba(0, 0, 0, 0.48);
+  --shadow-dock: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 -10px 32px rgba(0, 0, 0, 0.48);
+}
+
+html,
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-latin-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-latin-heading);
+}
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+  font-family: var(--font-arabic-body);
+  line-height: 1.7;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .font-heading {
+  font-family: var(--font-arabic-heading);
+}
+
+/* Smooth 200ms theme color transitions (disabled on first load & reduced motion) */
+html:not([data-theme-booting="true"]) body,
+html:not([data-theme-booting="true"]) .theme-surface,
+html:not([data-theme-booting="true"]) .frosted-panel,
+html:not([data-theme-booting="true"]) .stage-workspace {
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+html[data-theme-booting="true"] *,
+html[data-theme-booting="true"] *::before,
+html[data-theme-booting="true"] *::after {
+  transition: none !important;
+}
+
+/* Always visible 2px primary focus ring with 2px offset */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.frosted-panel {
+  background-color: var(--color-frosted);
+  backdrop-filter: var(--backdrop-frosted);
+  -webkit-backdrop-filter: var(--backdrop-frosted);
+}
+
+.stage-workspace,
+.stage-paper-grid {
+  background-color: var(--color-workspace);
+}
+
+.cutout-checkerboard {
+  background-color: var(--color-checker-a);
+  background-image:
+    linear-gradient(45deg, var(--color-checker-b) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--color-checker-b) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--color-checker-b) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--color-checker-b) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.touch-target {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area padding helpers */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Shared Slider Styling (28px thumb on touch, crisp 18px on mouse) */
+input[type="range"].ui-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+}
+
+input[type="range"].ui-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-surface);
+  border: 2.5px solid var(--color-primary);
+  box-shadow: var(--shadow-subtle);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+input[type="range"].ui-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-surface);
+  border: 2.5px solid var(--color-primary);
+  box-shadow: var(--shadow-subtle);
+}
+
+@media (pointer: coarse) {
+  input[type="range"].ui-slider::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+  }
+  input[type="range"].ui-slider::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Welcome Screen Faint Animated Sticker-Sheet Illustration (CSS only) */
+@keyframes float-sheet-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes float-sticker-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.welcome-bg-sheet {
+  animation: float-sheet-slow 9s var(--ease-standard) infinite;
+}
+
+.welcome-bg-sticker {
+  animation: float-sticker-gentle 6.5s var(--ease-standard) infinite;
+}
+
+/* Sheet / Modal Entrance Animations */
+@keyframes sheet-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drawer-slide-in-end {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drawer-slide-in-rtl {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-modal-enter {
+  animation: sheet-slide-up var(--duration-base) var(--ease-standard) both;
+}
+
+.animate-drawer-enter {
+  animation: drawer-slide-in-end var(--duration-base) var(--ease-standard) both;
+}
+
+html[dir="rtl"] .animate-drawer-enter {
+  animation: drawer-slide-in-rtl var(--duration-base) var(--ease-standard) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .welcome-bg-sheet,
+  .welcome-bg-sticker,
+  .animate-modal-enter,
+  .animate-drawer-enter {
+    animation: none !important;
+  }
+}

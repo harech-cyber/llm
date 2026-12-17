@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Remix stikers",
+  "description": "Zero-backend workspace to remove image backgrounds, pack A4 sticker sheets tightly, and export print-ready PDF and PNG files.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
